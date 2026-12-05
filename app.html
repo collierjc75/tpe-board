@@ -1,5 +1,14 @@
+<html lang="en">
 <title>ServeVolley</title>
 <meta charset="utf-8">
+<meta name="description" content="Daily tennis match predictions for ATP, WTA, Challenger and ITF, each with a trust rating measured on past results.">
+<meta property="og:title" content="ServeVolley">
+<meta property="og:description" content="Daily tennis match predictions for every tour, each with a measured trust rating.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://servevolley.com/app.html">
+<meta property="og:image" content="https://servevolley.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,23 +30,23 @@ if ("serviceWorker" in navigator && /(github\.io|servevolley\.com)$/.test(locati
   --mut:#5f6f63; --line:#dde3d8; --acc:#1f7a4d; --acc-ink:#ffffff;
   --win:#1f7a4d; --miss:#a03030; --live:#8a6d1f;
   --t-black:#161616; --t-brown:#8a5a34; --t-gold:#a8842a; --t-green:#2c7a4f;
-  --t-blue:#3d5aa8; --t-purple:#7a4fa8; --t-none:#9aa39c;
+  --t-blue:#3d5aa8; --t-purple:#7a4fa8; --t-none:#66716a;
   --chipbg:rgba(0,0,0,.05); --navbg:rgba(246,247,243,.92);
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0d120d; --surface:#171e17; --surface2:#121812; --ink:#e9ede6;
-  --mut:#93a096; --line:#28312a; --acc:#58c389; --acc-ink:#0c130d;
+  --mut:#9aa79d; --line:#28312a; --acc:#58c389; --acc-ink:#0c130d;
   --win:#5cc08c; --miss:#e08585; --live:#d3b45e;
   --t-black:#d9d9d9; --t-brown:#c39270; --t-gold:#e0bd52; --t-green:#63c88f;
-  --t-blue:#89a7ec; --t-purple:#b48fe0; --t-none:#5a655c;
+  --t-blue:#89a7ec; --t-purple:#b48fe0; --t-none:#8f9a91;
   --chipbg:rgba(255,255,255,.06); --navbg:rgba(13,18,13,.92);
 }}
 :root[data-theme="dark"]{
   --bg:#0d120d; --surface:#171e17; --surface2:#121812; --ink:#e9ede6;
-  --mut:#93a096; --line:#28312a; --acc:#58c389; --acc-ink:#0c130d;
+  --mut:#9aa79d; --line:#28312a; --acc:#58c389; --acc-ink:#0c130d;
   --win:#5cc08c; --miss:#e08585; --live:#d3b45e;
   --t-black:#d9d9d9; --t-brown:#c39270; --t-gold:#e0bd52; --t-green:#63c88f;
-  --t-blue:#89a7ec; --t-purple:#b48fe0; --t-none:#5a655c;
+  --t-blue:#89a7ec; --t-purple:#b48fe0; --t-none:#8f9a91;
   --chipbg:rgba(255,255,255,.06); --navbg:rgba(13,18,13,.92);
 }
 :root[data-theme="light"]{
@@ -45,7 +54,7 @@ if ("serviceWorker" in navigator && /(github\.io|servevolley\.com)$/.test(locati
   --mut:#5f6f63; --line:#dde3d8; --acc:#1f7a4d; --acc-ink:#ffffff;
   --win:#1f7a4d; --miss:#a03030; --live:#8a6d1f;
   --t-black:#161616; --t-brown:#8a5a34; --t-gold:#a8842a; --t-green:#2c7a4f;
-  --t-blue:#3d5aa8; --t-purple:#7a4fa8; --t-none:#9aa39c;
+  --t-blue:#3d5aa8; --t-purple:#7a4fa8; --t-none:#66716a;
   --chipbg:rgba(0,0,0,.05); --navbg:rgba(246,247,243,.92);
 }
 *{box-sizing:border-box}
@@ -131,7 +140,7 @@ main{padding:6px 12px 20px;display:flex;flex-direction:column;gap:9px}
 .card:active{transform:scale(.995)}
 .card.win{background:color-mix(in srgb,var(--win) 7%,var(--surface))}
 .card.miss{background:color-mix(in srgb,var(--miss) 7%,var(--surface))}
-.card.abst{opacity:.66}
+.card.abst .p{color:var(--mut)}   /* v6.4 design-check: was opacity .66 on the whole card (3.5:1 text) */
 .card.abst::before{background:repeating-linear-gradient(180deg,
   var(--tc,var(--t-none)) 0 6px,transparent 6px 11px)}
 .meta{display:flex;gap:8px;font-size:11.5px;color:var(--mut);
@@ -151,9 +160,9 @@ main{padding:6px 12px 20px;display:flex;flex-direction:column;gap:9px}
 .svlock{font-size:12.5px;color:var(--mut);border:1px dashed var(--line);border-radius:9px;padding:9px 11px;margin:6px 0;line-height:1.45}
 .svlock a{color:var(--acc)}.svnote{font-size:11.5px;color:var(--mut);align-self:center}
 .svwall{max-width:520px;margin:28px auto;padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
-.svteaser{grid-column:1/-1;max-width:520px;margin:22px auto 0;color:var(--mut);font-size:13.5px;line-height:1.5;text-align:center}
+.svteaser{grid-column:1/-1;max-width:520px;margin:22px auto 0;color:color-mix(in srgb,var(--ink) 75%,var(--mut));font-size:13.5px;line-height:1.5;text-align:center}
 .svwall a,.svlock a,.svnote a,.svteaser a,#legal-links a,.guide a{color:var(--acc);text-decoration:none}.svwall a:hover,.svlock a:hover,.svnote a:hover,#legal-links a:hover{text-decoration:underline}
-.svwall h3{margin:0 0 8px;font-size:19px}.svwall p{color:var(--mut);font-size:14px;line-height:1.5}.svwall .pill.big{font-size:15px;padding:10px 18px;display:inline-block;text-decoration:none}
+.svwall h3{margin:0 0 8px;font-size:19px}.svwall p{color:color-mix(in srgb,var(--ink) 75%,var(--mut));font-size:14px;line-height:1.5}.svwall .pill.big{font-size:15px;padding:10px 18px;display:inline-block;text-decoration:none}
 a.pill{text-decoration:none;display:inline-flex;align-items:center}
 .svin{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:min(220px,60%)}
 .evid th{text-align:left;font-weight:600;font-size:11.5px;color:var(--mut)}
@@ -262,6 +271,26 @@ nav.bottom button[aria-selected="true"]{color:var(--acc);font-weight:650}
 nav.bottom button:focus-visible{outline:2px solid var(--acc);
   outline-offset:-2px}
 
+/* ---- v6.4 design-check: phone tap targets, narrow-phone wrap, helpers ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1.brand{margin:0}
+@media (max-width:699px){
+  .pill,.tpill{min-height:44px}
+  #q,#evsel{min-height:44px}
+  label.floor{min-height:44px}
+  label.floor input{height:44px}
+}
+.tools{align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld.fq{flex:1}
+.fld label{font-size:11px;color:var(--mut);padding-left:2px}
+.fld #q{flex:none;width:100%;box-sizing:border-box}
+label.floor{padding-bottom:1px}
+@media (max-width:360px){
+  .tools{flex-wrap:wrap}
+  .fld.fq{flex:1 1 100%}
+}
+
 /* ---- desktop = the phone design, centered ---- */
 @media (min-width:700px){
   dialog.sheet{max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;
@@ -287,9 +316,9 @@ nav.bottom button:focus-visible{outline:2px solid var(--acc);
 </style>
 
 <header>
-  <div class="brand cond">ServeVolley</div>
+  <h1 class="brand cond">ServeVolley<span class="vh"> tennis predictions</span></h1>
   <div class="dayline"><span class="day">Friday, December 4, 2026</span>
-    <span class="updated">updated 11:41pm et</span></div>
+    <span class="updated">updated 11:51pm et</span></div>
   <div class="recline">
     <span class="bigrec mono" id="dayrec"></span>
     <span class="selrec mono" id="selrec"></span>
@@ -306,13 +335,15 @@ nav.bottom button:focus-visible{outline:2px solid var(--acc);
     <div class="striprow" id="strip-trust"></div>
   </div>
   <div class="tools">
-    <input id="q" type="search" placeholder="Search player or event"
+    <div class="fld fq"><label for="q">Search</label>
+    <input id="q" type="search" placeholder="Player or event"
       spellcheck="false" autocorrect="off" autocapitalize="off"
-      autocomplete="off">
+      autocomplete="off"></div>
+    <div class="fld"><label for="evsel">Event</label>
     <select id="evsel" style="max-width:132px;border:1px solid var(--line);
       background:var(--surface);color:var(--ink);border-radius:10px;
-      padding:8px 6px;font-size:12px"></select>
-    <label class="floor">min <input type="range" id="floor" min="50" max="90"
+      padding:8px 6px;font-size:12px"></select></div>
+    <label class="floor">min <input type="range" id="floor" aria-label="Minimum win probability" min="50" max="90"
       value="50" step="5"><span class="mono" id="floorv">50%</span></label>
   </div>
   <div class="best" id="best" hidden>
@@ -373,7 +404,7 @@ nav.bottom button:focus-visible{outline:2px solid var(--acc);
 </nav>
 
 <script>
-const DATA = [{"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Gurugram 2 (India), Hard", "surface": "", "fav": "Priska Madelyn Nugroho", "opp": "Sonal Patil", "ftr": "trev", "otr": "trev", "p": 93, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-5000", "dec": 1.02, "id": "55353538299916"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Gurugram 2 (India), Hard", "surface": "", "fav": "Jensi Dipakbhai Kanabar", "opp": "Kamonwan Yodpetch", "ftr": "trup", "otr": "trev", "p": 62, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Melilla (Spain), Clay", "surface": "", "fav": "Andrea Lazaro Garcia", "opp": "C. Vazquez Alcudia", "ftr": "trev", "otr": "trev", "p": 91, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "+240", "dec": 3.4, "id": "65903880609352"}, {"b": "fanduel", "n": "FanDuel", "am": "+240", "dec": 3.4, "id": "261037878775947"}, {"b": "betmgm", "n": "BetMGM", "am": "+210", "dec": 3.1, "id": "61935385820267"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Antalya 10 (Turkey), Clay", "surface": "", "fav": "Andrea Petkovic", "opp": "A. Lacinova", "ftr": "trev", "otr": "trev", "p": 88, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "+120", "dec": 2.2, "id": "275581023554766"}, {"b": "betmgm", "n": "BetMGM", "am": "+115", "dec": 2.15, "id": "47327466410788"}, {"b": "draftkings", "n": "DraftKings", "am": "+110", "dec": 2.1, "id": "81464004486031"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W50 Heraklion 5 (Greece), Clay", "surface": "", "fav": "Raluka Serban", "opp": "Elina Nepliy", "ftr": "trup", "otr": "trev", "p": 87, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-500", "dec": 1.2, "id": "60827893900058"}, {"b": "betmgm", "n": "BetMGM", "am": "-550", "dec": 1.182, "id": "171935248268666"}, {"b": "draftkings", "n": "DraftKings", "am": "-575", "dec": 1.174, "id": "275299135281667"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W50 Selva Gardena (Italy), Hard (Indoor)", "surface": "", "fav": "Federica Urgesi", "opp": "Aneta Laboutkova", "ftr": "trev", "otr": "trev", "p": 73, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-210", "dec": 1.476, "id": "135218513867601"}, {"b": "draftkings", "n": "DraftKings", "am": "-215", "dec": 1.465, "id": "25872374517044"}, {"b": "caesars", "n": "Caesars", "am": "-220", "dec": 1.455, "id": "250002234625638"}, {"b": "fanduel", "n": "FanDuel", "am": "-225", "dec": 1.444, "id": "26541841363307"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Sharm Elsheikh 22 (Egypt), Hard", "surface": "", "fav": "Yuliya Perapekhina", "opp": "Sandra Samir", "ftr": "trup", "otr": "trev", "p": 54, "abstain": true, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-210", "dec": 1.476, "id": "92796755621040"}, {"b": "fanduel", "n": "FanDuel", "am": "-215", "dec": 1.465, "id": "164146689204824"}, {"b": "draftkings", "n": "DraftKings", "am": "-225", "dec": 1.444, "id": "69402662345130"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Soo Young Choi", "opp": "Matilde Mariani", "ftr": "trup", "otr": "trup", "p": 52, "abstain": true, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-122", "dec": 1.82, "id": "43991136807811"}, {"b": "betmgm", "n": "BetMGM", "am": "-130", "dec": 1.769, "id": "129247852897671"}, {"b": "draftkings", "n": "DraftKings", "am": "-135", "dec": 1.741, "id": "77458432231497"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Sofia Camila Rojas", "opp": "Iva Marinkovic", "ftr": "trev", "otr": "trup", "p": 51, "abstain": true, "state": "upcoming", "res": "", "trust": "green", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-140", "dec": 1.714, "id": "279723179533109"}, {"b": "fanduel", "n": "FanDuel", "am": "-140", "dec": 1.714, "id": "236562631206952"}, {"b": "betmgm", "n": "BetMGM", "am": "-140", "dec": 1.714, "id": "231856408947143"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Lima (Peru), Clay", "surface": "", "fav": "Victoria Rodriguez", "opp": "Yuliana Lizarazo", "ftr": "trev", "otr": "trev", "p": 55, "abstain": true, "state": "upcoming", "res": "", "trust": "green", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-215", "dec": 1.465, "id": "126641131708070"}, {"b": "fanduel", "n": "FanDuel", "am": "-220", "dec": 1.455, "id": "181598665523078"}, {"b": "betmgm", "n": "BetMGM", "am": "-235", "dec": 1.426, "id": "279184868316624"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "5:00a", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Nellie Taraba Wallberg", "opp": "Matilde Mariani", "ftr": "trup", "otr": "trup", "p": 79, "abstain": false, "state": "miss", "res": "✗ MISS — Mat. Mariani 6-3 6-4", "trust": "gold", "bl": null}, {"sec": "men", "tour": "ITF", "quali": false, "time": "5:00a", "event": "M15 Antalya 10 (Turkey)", "surface": "", "fav": "Ali Yazdani", "opp": "Milos Mikovic", "ftr": "trev", "otr": "trup", "p": 64, "abstain": false, "state": "win", "res": "✓ WIN — A. Yazdani 2-6 6-0 6-3", "trust": "gold", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "6:30a", "event": "W15 Melilla (Spain), Clay", "surface": "", "fav": "Jana Bojovic", "opp": "Lucia Natal", "ftr": "trup", "otr": "trup", "p": 68, "abstain": false, "state": "win", "res": "✓ WIN — J. Bojovic 6-2 5-7 7-5", "trust": "black", "bl": null}, {"sec": "men", "tour": "ITF", "quali": false, "time": "11:15a", "event": "M25 Punta Cana (Dominican Republic)", "surface": "", "fav": "Juan Bautista Torres", "opp": "Aleksander Chayka", "ftr": "trev", "otr": "trup", "p": 94, "abstain": false, "state": "win", "res": "✓ WIN — J. B. Torres 6-3 6-3", "trust": "black", "bl": null}];
+const DATA = [{"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Gurugram 2 (India), Hard", "surface": "", "fav": "Priska Madelyn Nugroho", "opp": "Sonal Patil", "ftr": "trev", "otr": "trev", "p": 93, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Gurugram 2 (India), Hard", "surface": "", "fav": "Jensi Dipakbhai Kanabar", "opp": "Kamonwan Yodpetch", "ftr": "trup", "otr": "trev", "p": 62, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Melilla (Spain), Clay", "surface": "", "fav": "Andrea Lazaro Garcia", "opp": "C. Vazquez Alcudia", "ftr": "trev", "otr": "trev", "p": 91, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "+240", "dec": 3.4, "id": "65903880609352"}, {"b": "fanduel", "n": "FanDuel", "am": "+240", "dec": 3.4, "id": "261037878775947"}, {"b": "betmgm", "n": "BetMGM", "am": "+210", "dec": 3.1, "id": "61935385820267"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Antalya 10 (Turkey), Clay", "surface": "", "fav": "Andrea Petkovic", "opp": "A. Lacinova", "ftr": "trev", "otr": "trev", "p": 88, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "+120", "dec": 2.2, "id": "275581023554766"}, {"b": "betmgm", "n": "BetMGM", "am": "+115", "dec": 2.15, "id": "47327466410788"}, {"b": "draftkings", "n": "DraftKings", "am": "+110", "dec": 2.1, "id": "81464004486031"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W50 Heraklion 5 (Greece), Clay", "surface": "", "fav": "Raluka Serban", "opp": "Elina Nepliy", "ftr": "trup", "otr": "trev", "p": 87, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-500", "dec": 1.2, "id": "60827893900058"}, {"b": "betmgm", "n": "BetMGM", "am": "-550", "dec": 1.182, "id": "171935248268666"}, {"b": "draftkings", "n": "DraftKings", "am": "-575", "dec": 1.174, "id": "275299135281667"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W50 Selva Gardena (Italy), Hard (Indoor)", "surface": "", "fav": "Federica Urgesi", "opp": "Aneta Laboutkova", "ftr": "trev", "otr": "trev", "p": 73, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-210", "dec": 1.476, "id": "135218513867601"}, {"b": "draftkings", "n": "DraftKings", "am": "-215", "dec": 1.465, "id": "25872374517044"}, {"b": "caesars", "n": "Caesars", "am": "-220", "dec": 1.455, "id": "250002234625638"}, {"b": "fanduel", "n": "FanDuel", "am": "-225", "dec": 1.444, "id": "26541841363307"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Sharm Elsheikh 22 (Egypt), Hard", "surface": "", "fav": "Yuliya Perapekhina", "opp": "Sandra Samir", "ftr": "trup", "otr": "trev", "p": 54, "abstain": true, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-210", "dec": 1.476, "id": "92796755621040"}, {"b": "fanduel", "n": "FanDuel", "am": "-215", "dec": 1.465, "id": "164146689204824"}, {"b": "draftkings", "n": "DraftKings", "am": "-225", "dec": 1.444, "id": "69402662345130"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Soo Young Choi", "opp": "Matilde Mariani", "ftr": "trup", "otr": "trup", "p": 52, "abstain": true, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-122", "dec": 1.82, "id": "43991136807811"}, {"b": "betmgm", "n": "BetMGM", "am": "-130", "dec": 1.769, "id": "129247852897671"}, {"b": "draftkings", "n": "DraftKings", "am": "-135", "dec": 1.741, "id": "77458432231497"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Sofia Camila Rojas", "opp": "Iva Marinkovic", "ftr": "trev", "otr": "trup", "p": 51, "abstain": true, "state": "upcoming", "res": "", "trust": "green", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-140", "dec": 1.714, "id": "279723179533109"}, {"b": "fanduel", "n": "FanDuel", "am": "-140", "dec": 1.714, "id": "236562631206952"}, {"b": "betmgm", "n": "BetMGM", "am": "-140", "dec": 1.714, "id": "231856408947143"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "Match Delayed", "event": "W15 Lima (Peru), Clay", "surface": "", "fav": "Victoria Rodriguez", "opp": "Yuliana Lizarazo", "ftr": "trev", "otr": "trev", "p": 55, "abstain": true, "state": "upcoming", "res": "", "trust": "green", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-215", "dec": 1.465, "id": "126641131708070"}, {"b": "fanduel", "n": "FanDuel", "am": "-225", "dec": 1.444, "id": "181598665523078"}, {"b": "betmgm", "n": "BetMGM", "am": "-235", "dec": 1.426, "id": "279184868316624"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "5:00a", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Nellie Taraba Wallberg", "opp": "Matilde Mariani", "ftr": "trup", "otr": "trup", "p": 79, "abstain": false, "state": "miss", "res": "✗ MISS — Mat. Mariani 6-3 6-4", "trust": "gold", "bl": null}, {"sec": "men", "tour": "ITF", "quali": false, "time": "5:00a", "event": "M15 Antalya 10 (Turkey)", "surface": "", "fav": "Ali Yazdani", "opp": "Milos Mikovic", "ftr": "trev", "otr": "trup", "p": 64, "abstain": false, "state": "win", "res": "✓ WIN — A. Yazdani 2-6 6-0 6-3", "trust": "gold", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "6:30a", "event": "W15 Melilla (Spain), Clay", "surface": "", "fav": "Jana Bojovic", "opp": "Lucia Natal", "ftr": "trup", "otr": "trup", "p": 68, "abstain": false, "state": "win", "res": "✓ WIN — J. Bojovic 6-2 5-7 7-5", "trust": "black", "bl": null}, {"sec": "men", "tour": "ITF", "quali": false, "time": "11:15a", "event": "M25 Punta Cana (Dominican Republic)", "surface": "", "fav": "Juan Bautista Torres", "opp": "Aleksander Chayka", "ftr": "trev", "otr": "trup", "p": 94, "abstain": false, "state": "win", "res": "✓ WIN — J. B. Torres 6-3 6-3", "trust": "black", "bl": null}];
 const WEEK = [{"date": "2026-12-02", "card": [159, 233], "selective": [129, 174], "colors": {"black": [8, 9], "brown": [50, 66], "gold": [10, 13], "green": [10, 16], "blue": [58, 88], "purple": [23, 41]}, "note": "day final (v57)"}, {"date": "2026-12-03", "card": [145, 190], "selective": [128, 159], "colors": {"black": [8, 9], "brown": [52, 62], "gold": [7, 11], "green": [8, 10], "blue": [52, 70], "purple": [18, 28]}, "note": "day final (v57)"}];
 const TAGMEAN = {"PPC": "Profile confidence — one side's measured strength rests on far less observed history than the other's. If this misses, the likely reason is an unknown opponent, not an overrated favorite.", "FORM-OPPOSED": "The favorite's recent form points the other way. This cohort historically wins ~7 points less than stated.", "EXP-DEFICIT": "The favorite lacks exposure to ranked competition. Cohort runs ~1.7 points under stated.", "e-OPPOSED": "The baseline-error estimate leans toward the opponent. ITF cohort runs ~1.5 points under stated.", "SPIKE-OPP": "The opponent hits ceiling performances unusually often. Cohort runs ~1.7 points under stated.", "MARKET": "Market-rule cohort — historically earns its stated band.", "PINNACLE": "Model and bookmaker comparison for this row.", "UPSET-RISK": "The opponent has beaten much higher-rated players before.", "CHRONIC-UPSETTER": "The opponent upsets at a persistently high career rate."};
 const TRUST = {"black": ["Black", "Picks with this evidence shape win 90%+ of the time."], "brown": ["Brown", "Picks with this evidence shape win 80–90% of the time."], "gold": ["Gold", "Picks with this evidence shape win 76–80% of the time."], "green": ["Green", "Picks with this evidence shape win 72–76% of the time."], "blue": ["Blue", "Picks with this evidence shape win 62–72% of the time."], "purple": ["Purple", "Below 62% historically — closer to a coin flip."], "none": ["Unrated", "No trust rating for this row — read the % alone."]};
@@ -1411,7 +1442,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT = 1796445734;
+  var BUILT = 1796446324;
   function chk(){
     var age = (Date.now()/1000 - BUILT) / 60;
     var el = document.getElementById("stalewarn");
@@ -1432,7 +1463,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT=1796445734; var SELF="app.html";
+  var BUILT=1796446324; var SELF="app.html";
   function age(){ return (Date.now()/1000 - BUILT)/60; }
   function tryReload(){
     if (age() < 35 || document.visibilityState !== "visible") return;
@@ -1452,7 +1483,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
    with a cache-buster. Host-gated — artifact copies keep the anchor-nav path. */
 (function(){
   if (!/(github\.io|servevolley\.com)$/.test(location.hostname)) return;
-  var BUILT = 1796445734;
+  var BUILT = 1796446324;
   var busy = false;
   function poll(){
     if (busy || document.visibilityState !== "visible") return;
