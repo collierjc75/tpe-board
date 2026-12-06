@@ -32,8 +32,27 @@ button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:8px
 const API="https://live.servevolley.com";
 try{const q=new URLSearchParams(location.search);if(q.get("email"))document.getElementById("email").value=q.get("email");
  if(q.get("canceled"))document.getElementById("msg").textContent="Checkout was canceled. You can try again any time.";}catch(e){}
+function emailFix(e){
+  // returns a corrected address when e looks like a common slip (gmial.com, gmail.con, hotmail.co ...), else ""
+  const i = e.lastIndexOf("@"); if (i < 1) return "";
+  const local = e.slice(0, i), parts = e.slice(i + 1).split("."); if (parts.length < 2) return "";
+  const TLD = {con:"com",cmo:"com",ocm:"com",vom:"com",xom:"com",comm:"com",coom:"com",cim:"com",cpm:"com",nte:"net",nett:"net",ner:"net",ogr:"org",orgg:"org"};
+  const NAME = {gmial:"gmail",gmai:"gmail",gmal:"gmail",gnail:"gmail",gmaill:"gmail",gamil:"gmail",gmali:"gmail",gmsil:"gmail",gimail:"gmail",gmil:"gmail",
+                yaho:"yahoo",yahooo:"yahoo",yhoo:"yahoo",yaoo:"yahoo",hotmial:"hotmail",hotmai:"hotmail",hotmal:"hotmail",hotnail:"hotmail",homail:"hotmail",
+                outlok:"outlook",outloo:"outlook",outllok:"outlook",outlokk:"outlook",iclod:"icloud",icoud:"icloud",icloude:"icloud"};
+  let t = parts[parts.length - 1], n = parts[parts.length - 2];
+  if (TLD[t]) t = TLD[t];
+  if (parts.length === 2){
+    if (NAME[n]) n = NAME[n];
+    if (t === "co" && ["gmail","hotmail","outlook","icloud","aol"].includes(n)) t = "com";
+  }
+  const fixed = local + "@" + parts.slice(0, -2).concat([n, t]).join(".");
+  return fixed !== e ? fixed : "";
+}
+let typoOk="";function useEmail(x){document.getElementById("email").value=x;typoOk=x;go();}
 async function go(){const e=(document.getElementById("email").value||"").trim().toLowerCase();const m=document.getElementById("msg");
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e)){m.textContent="Enter a valid email.";return;}
+ const fx=emailFix(e);if(fx&&typoOk!==e){m.innerHTML="Did you mean <b>"+fx+"</b>? <button onclick=\"useEmail('"+fx.replace(/'/g,"")+"')\">Yes, use it</button> <button onclick=\"useEmail('"+e.replace(/'/g,"")+"')\">No, keep "+e+"</button>";return;}
  m.textContent="Opening checkout…";document.getElementById("go").disabled=true;
  try{const r=await fetch(API+"/billing/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e})});
   const j=await r.json();if(r.ok&&j.url){location.href=j.url;return;}m.innerHTML='<span class="err">'+(j.error||"Checkout unavailable right now.")+'</span>';}
