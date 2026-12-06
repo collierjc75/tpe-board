@@ -178,6 +178,31 @@ a.betbtn.bestpx{border-color:var(--acc)}
 .cardbet{margin:9px 0 0;align-items:center}
 .betlab{font-size:12px;color:var(--mut);margin-right:2px}
 .betnote{margin:0 0 12px}
+/* v7.0 bet slip */
+.slipadd{margin-left:auto}
+.slipadd.on{border-color:var(--acc);color:var(--acc)}
+.slipfab{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:29;min-width:76px;min-height:52px;padding:6px 16px;border-radius:26px;
+  border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;line-height:1.25;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.slipfab[hidden]{display:none}
+.sliptabs{display:flex;gap:8px;margin:8px 0 10px}
+.sliptabs .pill.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.slipleg{display:grid;grid-template-columns:18px 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.slipleg .n{color:var(--mut);font-size:12px}
+.slipleg .t{min-width:0}
+.slipleg .t small{display:block;color:var(--mut);font-size:11.5px}
+.slipleg .p{font-weight:700}
+.slipsingle{margin:8px 0 10px 28px}
+.slipsec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.slipbook{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
+.slipbook.bestpx{border-color:var(--acc)}
+.slipbk{width:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:transparent;border:0;
+  color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.slipbk small{color:var(--mut);margin-left:6px}
+.slipopen{padding:0 12px 10px;display:flex;flex-direction:column;gap:7px}
+.slipopen .slipgo{justify-content:space-between}
+.slipgo.went{opacity:.55}
+
 .betsel{font:inherit;font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
 .sub2{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.45}
 .conf{font-size:12px;color:var(--mut);border-left:3px solid var(--line);padding:5px 9px;margin:8px 0;line-height:1.45}
@@ -327,7 +352,7 @@ label.floor{padding-bottom:1px}
 <header>
   <h1 class="brand cond">ServeVolley<span class="vh"> tennis predictions</span></h1>
   <div class="dayline"><span class="day">Sunday, December 6, 2026</span>
-    <span class="updated">updated 1:31am et</span></div>
+    <span class="updated">updated 1:38am et</span></div>
   <div class="recline">
     <span class="bigrec mono" id="dayrec"></span>
     <span class="selrec mono" id="selrec"></span>
@@ -399,6 +424,7 @@ label.floor{padding-bottom:1px}
     Close</button>
 </dialog>
 
+<button type="button" id="slipfab" class="slipfab" hidden onclick="openSlip()"></button>
 <nav class="bottom" role="tablist" aria-label="Views">
   <button id="nav-today" role="tab" aria-selected="true"
     onclick="setView('today')"><span class="ic">●</span>Today</button>
@@ -413,7 +439,7 @@ label.floor{padding-bottom:1px}
 </nav>
 
 <script>
-const DATA = [{"sec": "men", "tour": "ITF", "quali": false, "time": "3:00a", "event": "M15 Heraklion 13 (Greece)", "surface": "", "fav": "Orel Kimhi", "opp": "Gilberto Ravasio", "ftr": "trev", "otr": "trup", "p": 89, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "3:30a", "event": "W15 Antalya 10 (Turkey), Clay", "surface": "", "fav": "Andrea Petkovic", "opp": "Sae Noguchi", "ftr": "trev", "otr": "trev", "p": 90, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-182", "dec": 1.549, "id": "263279410935429"}, {"b": "draftkings", "n": "DraftKings", "am": "-200", "dec": 1.5, "id": "64411110619553"}, {"b": "betmgm", "n": "BetMGM", "am": "-200", "dec": 1.5, "id": "137638360912250"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:30a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Jesse Delaney", "opp": "T. Srisen", "ftr": "trev", "otr": "trev", "p": 83, "abstain": false, "state": "upcoming", "res": "", "trust": "gold", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-4000", "dec": 1.025, "id": "118538262838205"}, {"b": "betmgm", "n": "BetMGM", "am": "-5000", "dec": 1.02, "id": "280183894850420"}]}, {"sec": "men", "tour": "ITF", "quali": false, "time": "3:30a", "event": "M15 Antalya 10 (Turkey)", "surface": "", "fav": "Thilo Behrmann", "opp": "Ali Yazdani", "ftr": "trup", "otr": "trup", "p": 68, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "caesars", "n": "Caesars", "am": "-1400", "dec": 1.071, "id": "68844131164797"}, {"b": "betmgm", "n": "BetMGM", "am": "-1600", "dec": 1.063, "id": "231890163959158"}, {"b": "draftkings", "n": "DraftKings", "am": "-2000", "dec": 1.05, "id": "140566340184242"}, {"b": "fanduel", "n": "FanDuel", "am": "-2200", "dec": 1.045, "id": "33929359316193"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:55a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Max Purcell", "opp": "Brian Dal Zilio", "ftr": "trev", "otr": "trdn", "p": 96, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:55a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Maxim Zhukov", "opp": "Baoluo Zheng", "ftr": "trdn", "otr": "trev", "p": 88, "abstain": false, "state": "upcoming", "res": "", "trust": "gold", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-3000", "dec": 1.033, "id": "255210233622645"}, {"b": "fanduel", "n": "FanDuel", "am": "-4000", "dec": 1.025, "id": "184444920199976"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "4:00a", "event": "W50 Heraklion 5 (Greece), Clay", "surface": "", "fav": "Martha Matoula", "opp": "Elina Nepliy", "ftr": "trup", "otr": "trev", "p": 87, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "caesars", "n": "Caesars", "am": "-800", "dec": 1.125, "id": "168305304496114"}, {"b": "betmgm", "n": "BetMGM", "am": "-800", "dec": 1.125, "id": "243583744004980"}, {"b": "draftkings", "n": "DraftKings", "am": "-900", "dec": 1.111, "id": "37038919497468"}, {"b": "fanduel", "n": "FanDuel", "am": "-900", "dec": 1.111, "id": "241916872357151"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "4:00a", "event": "W15 Sharm Elsheikh 22 (Egypt), Hard", "surface": "", "fav": "C. Ma", "opp": "Yuliya Perapekhina", "ftr": "trev", "otr": "trup", "p": 67, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-450", "dec": 1.222, "id": "273944187918919"}, {"b": "draftkings", "n": "DraftKings", "am": "-475", "dec": 1.211, "id": "59904350449136"}, {"b": "fanduel", "n": "FanDuel", "am": "-490", "dec": 1.204, "id": "194349286989847"}]}, {"sec": "men", "tour": "ITF", "quali": false, "time": "4:00a", "event": "M15 Sharm Elsheikh 20 (Egypt)", "surface": "", "fav": "Aristarkh Safonov", "opp": "V. Iakubenko", "ftr": "trup", "otr": "trev", "p": 60, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "+164", "dec": 2.64, "id": "12424523098091"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "5:00a", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Sofia Camila Rojas", "opp": "Matilde Mariani", "ftr": "trev", "otr": "trup", "p": 54, "abstain": true, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-135", "dec": 1.741, "id": "252546657037204"}, {"b": "fanduel", "n": "FanDuel", "am": "-136", "dec": 1.735, "id": "101334250060134"}, {"b": "draftkings", "n": "DraftKings", "am": "-140", "dec": 1.714, "id": "111507474901184"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Copenhagen (Denmark) - Qualification", "surface": "", "fav": "Arthur Cazaux", "opp": "Vladislav Melnic", "ftr": "trev", "otr": "trev", "p": 96, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-2000", "dec": 1.05, "id": "223203933950206"}, {"b": "caesars", "n": "Caesars", "am": "-2500", "dec": 1.04, "id": "167853663763623"}, {"b": "betmgm", "n": "BetMGM", "am": "-3000", "dec": 1.033, "id": "188559275214104"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Trnava 2 (Slovakia) - Qualification", "surface": "", "fav": "Matyas Cerny", "opp": "Janos Fekete", "ftr": "trev", "otr": "trev", "p": 82, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-500", "dec": 1.2, "id": "218741406377096"}, {"b": "draftkings", "n": "DraftKings", "am": "-518", "dec": 1.193, "id": "229235006275708"}, {"b": "betmgm", "n": "BetMGM", "am": "-550", "dec": 1.182, "id": "78036609410278"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Copenhagen (Denmark) - Qualification", "surface": "", "fav": "Alec Deckers", "opp": "F. B. Weller C.", "ftr": "trup", "otr": "trev", "p": 75, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Trnava 2 (Slovakia) - Qualification", "surface": "", "fav": "Michal Krajci", "opp": "George Lazarov", "ftr": "trev", "otr": "trup", "p": 65, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-170", "dec": 1.588, "id": "77249843121233"}, {"b": "draftkings", "n": "DraftKings", "am": "-173", "dec": 1.578, "id": "237391417790477"}, {"b": "fanduel", "n": "FanDuel", "am": "-174", "dec": 1.575, "id": "264016435489714"}]}, {"sec": "men", "tour": "CH", "quali": false, "time": "5:00a", "event": "Hersonissos 5 (Greece)", "surface": "", "fav": "Mees Rottgering", "opp": "Ryan Peniston", "ftr": "trev", "otr": "trdn", "p": 64, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-225", "dec": 1.444, "id": "118422003812348"}, {"b": "caesars", "n": "Caesars", "am": "-240", "dec": 1.417, "id": "35603722210228"}, {"b": "draftkings", "n": "DraftKings", "am": "-240", "dec": 1.417, "id": "230456970872252"}, {"b": "fanduel", "n": "FanDuel", "am": "-270", "dec": 1.37, "id": "19292737627284"}]}];
+const DATA = [{"sec": "men", "tour": "ITF", "quali": false, "time": "3:00a", "event": "M15 Heraklion 13 (Greece)", "surface": "", "fav": "Orel Kimhi", "opp": "Gilberto Ravasio", "ftr": "trev", "otr": "trup", "p": 89, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "3:30a", "event": "W15 Antalya 10 (Turkey), Clay", "surface": "", "fav": "Andrea Petkovic", "opp": "Sae Noguchi", "ftr": "trev", "otr": "trev", "p": 90, "abstain": false, "state": "upcoming", "res": "", "trust": "none", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-182", "dec": 1.549, "id": "263279410935429"}, {"b": "draftkings", "n": "DraftKings", "am": "-200", "dec": 1.5, "id": "64411110619553"}, {"b": "betmgm", "n": "BetMGM", "am": "-200", "dec": 1.5, "id": "137638360912250"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:30a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Jesse Delaney", "opp": "T. Srisen", "ftr": "trev", "otr": "trev", "p": 83, "abstain": false, "state": "upcoming", "res": "", "trust": "gold", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-4000", "dec": 1.025, "id": "118538262838205"}, {"b": "betmgm", "n": "BetMGM", "am": "-5000", "dec": 1.02, "id": "280183894850420"}]}, {"sec": "men", "tour": "ITF", "quali": false, "time": "3:30a", "event": "M15 Antalya 10 (Turkey)", "surface": "", "fav": "Thilo Behrmann", "opp": "Ali Yazdani", "ftr": "trup", "otr": "trup", "p": 68, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-1600", "dec": 1.063, "id": "231890163959158"}, {"b": "draftkings", "n": "DraftKings", "am": "-2000", "dec": 1.05, "id": "140566340184242"}, {"b": "fanduel", "n": "FanDuel", "am": "-2200", "dec": 1.045, "id": "33929359316193"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:55a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Max Purcell", "opp": "Brian Dal Zilio", "ftr": "trev", "otr": "trdn", "p": 96, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "men", "tour": "CH", "quali": true, "time": "3:55a", "event": "Nonthaburi 3 (Thailand) - Qualification", "surface": "", "fav": "Maxim Zhukov", "opp": "Baoluo Zheng", "ftr": "trdn", "otr": "trev", "p": 88, "abstain": false, "state": "upcoming", "res": "", "trust": "gold", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-3000", "dec": 1.033, "id": "255210233622645"}, {"b": "fanduel", "n": "FanDuel", "am": "-4000", "dec": 1.025, "id": "184444920199976"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "4:00a", "event": "W50 Heraklion 5 (Greece), Clay", "surface": "", "fav": "Martha Matoula", "opp": "Elina Nepliy", "ftr": "trup", "otr": "trev", "p": 87, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "caesars", "n": "Caesars", "am": "-800", "dec": 1.125, "id": "168305304496114"}, {"b": "betmgm", "n": "BetMGM", "am": "-800", "dec": 1.125, "id": "243583744004980"}, {"b": "draftkings", "n": "DraftKings", "am": "-900", "dec": 1.111, "id": "37038919497468"}, {"b": "fanduel", "n": "FanDuel", "am": "-900", "dec": 1.111, "id": "241916872357151"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "4:00a", "event": "W15 Sharm Elsheikh 22 (Egypt), Hard", "surface": "", "fav": "C. Ma", "opp": "Yuliya Perapekhina", "ftr": "trev", "otr": "trup", "p": 67, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-450", "dec": 1.222, "id": "273944187918919"}, {"b": "draftkings", "n": "DraftKings", "am": "-475", "dec": 1.211, "id": "59904350449136"}, {"b": "fanduel", "n": "FanDuel", "am": "-490", "dec": 1.204, "id": "194349286989847"}]}, {"sec": "men", "tour": "ITF", "quali": false, "time": "4:00a", "event": "M15 Sharm Elsheikh 20 (Egypt)", "surface": "", "fav": "Aristarkh Safonov", "opp": "V. Iakubenko", "ftr": "trup", "otr": "trev", "p": 60, "abstain": false, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "+164", "dec": 2.64, "id": "12424523098091"}]}, {"sec": "wta", "tour": "W-ITF", "quali": false, "time": "5:00a", "event": "W15 Monastir 34 (Tunisia), Hard", "surface": "", "fav": "Sofia Camila Rojas", "opp": "Matilde Mariani", "ftr": "trev", "otr": "trup", "p": 54, "abstain": true, "state": "upcoming", "res": "", "trust": "blue", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-130", "dec": 1.769, "id": "101334250060134"}, {"b": "draftkings", "n": "DraftKings", "am": "-135", "dec": 1.741, "id": "111507474901184"}, {"b": "betmgm", "n": "BetMGM", "am": "-135", "dec": 1.741, "id": "252546657037204"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Copenhagen (Denmark) - Qualification", "surface": "", "fav": "Arthur Cazaux", "opp": "Vladislav Melnic", "ftr": "trev", "otr": "trev", "p": 96, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "draftkings", "n": "DraftKings", "am": "-2000", "dec": 1.05, "id": "223203933950206"}, {"b": "caesars", "n": "Caesars", "am": "-2500", "dec": 1.04, "id": "167853663763623"}, {"b": "betmgm", "n": "BetMGM", "am": "-3000", "dec": 1.033, "id": "188559275214104"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Trnava 2 (Slovakia) - Qualification", "surface": "", "fav": "Matyas Cerny", "opp": "Janos Fekete", "ftr": "trev", "otr": "trev", "p": 82, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": [{"b": "fanduel", "n": "FanDuel", "am": "-500", "dec": 1.2, "id": "218741406377096"}, {"b": "draftkings", "n": "DraftKings", "am": "-518", "dec": 1.193, "id": "229235006275708"}, {"b": "betmgm", "n": "BetMGM", "am": "-550", "dec": 1.182, "id": "78036609410278"}]}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Copenhagen (Denmark) - Qualification", "surface": "", "fav": "Alec Deckers", "opp": "F. B. Weller C.", "ftr": "trup", "otr": "trev", "p": 75, "abstain": false, "state": "upcoming", "res": "", "trust": "brown", "bl": null}, {"sec": "men", "tour": "CH", "quali": true, "time": "5:00a", "event": "Trnava 2 (Slovakia) - Qualification", "surface": "", "fav": "Michal Krajci", "opp": "George Lazarov", "ftr": "trev", "otr": "trup", "p": 65, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-170", "dec": 1.588, "id": "77249843121233"}, {"b": "draftkings", "n": "DraftKings", "am": "-173", "dec": 1.578, "id": "237391417790477"}, {"b": "fanduel", "n": "FanDuel", "am": "-174", "dec": 1.575, "id": "264016435489714"}]}, {"sec": "men", "tour": "CH", "quali": false, "time": "5:00a", "event": "Hersonissos 5 (Greece)", "surface": "", "fav": "Mees Rottgering", "opp": "Ryan Peniston", "ftr": "trev", "otr": "trdn", "p": 64, "abstain": false, "state": "upcoming", "res": "", "trust": "purple", "bl": [{"b": "betmgm", "n": "BetMGM", "am": "-225", "dec": 1.444, "id": "118422003812348"}, {"b": "caesars", "n": "Caesars", "am": "-240", "dec": 1.417, "id": "35603722210228"}, {"b": "draftkings", "n": "DraftKings", "am": "-240", "dec": 1.417, "id": "230456970872252"}, {"b": "fanduel", "n": "FanDuel", "am": "-270", "dec": 1.37, "id": "19292737627284"}]}];
 const WEEK = [{"date": "2026-12-03", "card": [145, 190], "selective": [128, 159], "colors": {"black": [8, 9], "brown": [52, 62], "gold": [7, 11], "green": [8, 10], "blue": [52, 70], "purple": [18, 28]}, "note": "day final (v57)"}, {"date": "2026-12-04", "card": [96, 139], "selective": [80, 105], "colors": {"black": [3, 3], "brown": [33, 42], "gold": [6, 9], "green": [6, 8], "blue": [32, 48], "purple": [16, 29]}, "note": "day final (v57)"}];
 const TAGMEAN = {"PPC": "Profile confidence — one side's measured strength rests on far less observed history than the other's. If this misses, the likely reason is an unknown opponent, not an overrated favorite.", "FORM-OPPOSED": "The favorite's recent form points the other way. This cohort historically wins ~7 points less than stated.", "EXP-DEFICIT": "The favorite lacks exposure to ranked competition. Cohort runs ~1.7 points under stated.", "e-OPPOSED": "The baseline-error estimate leans toward the opponent. ITF cohort runs ~1.5 points under stated.", "SPIKE-OPP": "The opponent hits ceiling performances unusually often. Cohort runs ~1.7 points under stated.", "MARKET": "Market-rule cohort — historically earns its stated band.", "PINNACLE": "Model and bookmaker comparison for this row.", "UPSET-RISK": "The opponent has beaten much higher-rated players before.", "CHRONIC-UPSETTER": "The opponent upsets at a persistently high career rate."};
 const TRUST = {"black": ["Black", "Picks with this evidence shape win 90%+ of the time."], "brown": ["Brown", "Picks with this evidence shape win 80–90% of the time."], "gold": ["Gold", "Picks with this evidence shape win 76–80% of the time."], "green": ["Green", "Picks with this evidence shape win 72–76% of the time."], "blue": ["Blue", "Picks with this evidence shape win 62–72% of the time."], "purple": ["Purple", "Below 62% historically — closer to a coin flip."], "none": ["Unrated", "No trust rating for this row — read the % alone."]};
@@ -977,6 +1003,7 @@ function betCardHTML(r){
     h += `<a class="pill betbtn${i === 0 && r.bl.length > 1 ? " bestpx" : ""}" data-betid="${b.id}" href="${betUrl(b.id, st)}" ` +
          `target="_blank" rel="noopener nofollow" aria-label="Bet ${r.fav} at ${b.n}, ${b.am}">${b.n} <b class="mono">${b.am}</b></a>`;
   });
+  h += `<button type="button" class="pill slipadd${slipHas(r) ? " on" : ""}" aria-pressed="${slipHas(r)}">${slipHas(r) ? "In slip \u2713" : "+ Add to slip"}</button>`;
   return h + `</div>`;
 }
 // one notice for the whole screen: what the buttons do, the state selector, the responsible-gambling line
@@ -987,6 +1014,91 @@ function betNoteHTML(){
        `Your state: <select class="betsel" aria-label="Your state" onchange="betSetState(this.value)">` +
        BET_STATES.map(x => `<option value="${x}"${x === st ? " selected" : ""}>${x.toUpperCase()}</option>`).join("") +
        `</select> &middot; 21+, where legal. Gambling problem? Call 1-800-GAMBLER.</div>`;
+}
+/* ---- v7.0 bet slip (web only): collect picks, compare sportsbooks, then open each pick at the chosen book.
+   SharpAPI links carry ONE selection each, so a parlay is sent as one link per leg; nothing here places a bet. ---- */
+const SLIP_KEY = "sv_slip"; let slipTab = "parlay", slipBook = "";
+function slipLoad(){
+  try { const a = JSON.parse(localStorage.getItem(SLIP_KEY) || "[]"), now = Date.now();
+        return (Array.isArray(a) ? a : []).filter(x => x && x.k && now - (x.t || 0) < 36 * 3600 * 1000); }
+  catch(e){ return []; }
+}
+function slipSave(a){ try { localStorage.setItem(SLIP_KEY, JSON.stringify(a)); } catch(e){} }
+function slipKeyOf(r){ return r.fav + "|" + r.opp; }
+function slipHas(r){ const k = slipKeyOf(r); return slipLoad().some(x => x.k === k); }
+function slipRows(){ const m = {}; DATA.forEach(r => { if (betOK(r)) m[slipKeyOf(r)] = r; }); return slipLoad().map(x => m[x.k]).filter(Boolean); }
+function slipToggle(k){
+  let a = slipLoad(); a = a.some(x => x.k === k) ? a.filter(x => x.k !== k) : a.concat([{k: k, t: Date.now()}]);
+  slipSave(a); render();
+  if ($("sheet").open && $("sheetbody").dataset.kind === "slip") openSlip();
+}
+function slipClear(){ slipSave([]); render(); $("sheet").close(); }
+function slipAmer(dec){ return dec >= 2 ? "+" + Math.round((dec - 1) * 100) : "-" + Math.round(100 / (dec - 1)); }
+function slipWin(dec){ return "$10 wins $" + (10 * (dec - 1)).toFixed(2); }
+function slipBooks(rows){
+  const B = {};
+  rows.forEach(r => r.bl.forEach(b => { const o = B[b.b] || (B[b.b] = {b: b.b, n: b.n, legs: [], dec: 1}); o.legs.push({r: r, b: b}); o.dec *= b.dec; }));
+  return Object.values(B).sort((x, y) => y.legs.length - x.legs.length || y.dec - x.dec);   // most legs first, then best price
+}
+function slipFab(){
+  const f = $("slipfab"); if (!f) return;
+  const rows = (GATE.bet_links && !svStoreNative()) ? slipRows() : [];
+  if (!rows.length){ f.hidden = true; return; }
+  const bk = slipBooks(rows)[0]; f.hidden = false;
+  f.innerHTML = `<b>Slip ${rows.length}</b><span class="mono">${bk.legs.length === rows.length ? slipAmer(bk.dec) : bk.legs.length + "/" + rows.length + " legs"}</span>`;
+  f.setAttribute("aria-label", "Open bet slip, " + rows.length + (rows.length === 1 ? " pick" : " picks"));
+}
+function slipTabSet(t){ slipTab = t; openSlip(); }
+function slipBookSet(b){ slipBook = slipBook === b ? "" : b; openSlip(); }
+function openSlip(){
+  const rows = slipRows(), st = betState(), sh = $("sheet"), body = $("sheetbody"); body.dataset.kind = "slip";
+  let h = `<div class="sheethead"><h2>Bet slip <span style="color:var(--mut);font-size:13px;font-weight:400">${rows.length} pick${rows.length === 1 ? "" : "s"}</span></h2></div>`;
+  if (!rows.length){
+    h += `<p class="sub2">Your slip is empty. Tap <b>+ Add to slip</b> on any upcoming pick that has a sportsbook price.</p>`;
+    body.innerHTML = h; if (!sh.open) sh.showModal(); return;
+  }
+  h += `<div class="sliptabs" role="tablist">` +
+       `<button class="pill${slipTab === "parlay" ? " on" : ""}" role="tab" aria-selected="${slipTab === "parlay"}" onclick="slipTabSet('parlay')">Parlay</button>` +
+       `<button class="pill${slipTab === "singles" ? " on" : ""}" role="tab" aria-selected="${slipTab === "singles"}" onclick="slipTabSet('singles')">Singles</button></div>`;
+  h += `<div class="sliplegs">`;
+  rows.forEach((r, i) => {
+    h += `<div class="slipleg"><span class="mono n">${i + 1}</span><span class="t"><b>${r.fav}</b> <span class="vs">over</span> ${r.opp}<small>${r.time} · ${r.event}</small></span>` +
+         `<span class="p mono">${r.p}%</span><button class="pill x" data-i="${i}" aria-label="Remove ${r.fav} from the slip">Remove</button></div>`;
+    if (slipTab === "singles"){
+      h += `<div class="betrow slipsingle">` + r.bl.map((b, j) =>
+             `<a class="pill betbtn${j === 0 && r.bl.length > 1 ? " bestpx" : ""}" data-betid="${b.id}" href="${betUrl(b.id, st)}" target="_blank" rel="noopener nofollow" ` +
+             `aria-label="Bet ${r.fav} at ${b.n}, ${b.am}">${b.n} <b class="mono">${b.am}</b></a>`).join("") + `</div>`;
+    }
+  });
+  h += `</div>`;
+  if (slipTab === "parlay"){
+    const pall = rows.reduce((a, r) => a * (r.p / 100), 1);
+    if (rows.length > 1)
+      h += `<p class="sub2">Model chance that all ${rows.length} win: <b class="mono">${(100 * pall).toFixed(pall < 0.1 ? 1 : 0)}%</b> (the picks multiplied together, treated as independent).</p>`;
+    h += `<div class="slipsec">Sportsbooks</div>`;
+    slipBooks(rows).forEach((bk, i) => {
+      const full = bk.legs.length === rows.length, open = slipBook === bk.b;
+      h += `<div class="slipbook${i === 0 ? " bestpx" : ""}"><button class="slipbk" data-b="${bk.b}" aria-expanded="${open}">` +
+           `<span><b>${bk.n}</b> · ${bk.legs.length}/${rows.length} legs</span><span class="mono">${slipWin(bk.dec)} <small>${slipAmer(bk.dec)}</small></span></button>`;
+      if (open){
+        h += `<div class="slipopen"><p class="sub2">Open each pick at ${bk.n}. Each link puts that pick on the bet slip there` +
+             (full ? "" : `; ${bk.n} is not pricing ${rows.length - bk.legs.length} of your picks`) + `.</p>` +
+             bk.legs.map((L, j) => `<a class="pill betbtn slipgo" data-betid="${L.b.id}" href="${betUrl(L.b.id, st)}" target="_blank" rel="noopener nofollow">` +
+                                   `<span>${j + 1}. ${L.r.fav}</span><b class="mono">${L.b.am}</b></a>`).join("") + `</div>`;
+      }
+      h += `</div>`;
+    });
+    h += `<p class="sub2">The combined price is each pick's price multiplied together. The sportsbook sets the final parlay price and may not allow every combination; check the slip there before you confirm.</p>`;
+  }
+  h += `<p class="sub2">ServeVolley does not take bets; you confirm in the sportsbook, on your own account. Your state: ` +
+       `<select class="betsel" aria-label="Your state" onchange="betSetState(this.value)">` +
+       BET_STATES.map(x => `<option value="${x}"${x === st ? " selected" : ""}>${x.toUpperCase()}</option>`).join("") +
+       `</select> &middot; 21+, where legal. Gambling problem? Call 1-800-GAMBLER.</p><p><button class="pill" onclick="slipClear()">Clear slip</button></p>`;
+  body.innerHTML = h;
+  body.querySelectorAll(".slipleg .x").forEach(b => { b.onclick = () => slipToggle(slipKeyOf(rows[+b.dataset.i])); });
+  body.querySelectorAll(".slipbk").forEach(b => { b.onclick = () => slipBookSet(b.dataset.b); });
+  body.querySelectorAll(".slipgo").forEach(a => { a.addEventListener("click", () => a.classList.add("went")); });
+  if (!sh.open){ sh.scrollTop = 0; sh.showModal(); }
 }
 function openSheet(r){
   const arrow = t => t === "trup" ? "▲" : t === "trdn" ? "▼" : "▬";
@@ -1086,6 +1198,8 @@ function card(r, i){
     betCardHTML(r);
   const _br = d.querySelector(".cardbet");
   if (_br) _br.addEventListener("click", e => e.stopPropagation());   // a bet button must not open the sheet
+  const _sa = d.querySelector(".slipadd");
+  if (_sa) _sa.onclick = e => { e.stopPropagation(); slipToggle(slipKeyOf(r)); };
   const key = r.fav + "|" + r.opp;
   if (FLASH[key]) d.classList.add(r.state === "win" ? "justwin" : "justmiss");
   d.onclick = () => openSheet(r);
@@ -1344,6 +1458,7 @@ function renderTomorrow(){
     grid.innerHTML = '<div class="empty">Nothing matches.</div>';
 }
 function render(){
+  try { slipFab(); } catch(e){}
   strip();
   $("floorv").textContent = state.floor + "%";
   if (dayView === "tmrw" && TMRW.rows && TMRW.rows.length){
@@ -1458,6 +1573,7 @@ function renderBest(){
 $("floor").oninput = e => { state.floor = +e.target.value; render(); };
 $("q").oninput = e => { state.q = e.target.value; render(); };
 computeFlash(); meter(); render(); renderBest();
+$("sheet").addEventListener("close", () => { $("sheetbody").dataset.kind = ""; });
 function LK(fav, opp){
   function s(n){var p=(n||"").trim().split(/\s+/);var t=p[p.length-1]||"";return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
   return [s(fav), s(opp)].sort().join("|");
@@ -1485,7 +1601,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT = 1796538691;
+  var BUILT = 1796539145;
   function chk(){
     var age = (Date.now()/1000 - BUILT) / 60;
     var el = document.getElementById("stalewarn");
@@ -1506,7 +1622,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT=1796538691; var SELF="app.html";
+  var BUILT=1796539145; var SELF="app.html";
   function age(){ return (Date.now()/1000 - BUILT)/60; }
   function tryReload(){
     if (age() < 35 || document.visibilityState !== "visible") return;
@@ -1526,7 +1642,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
    with a cache-buster. Host-gated — artifact copies keep the anchor-nav path. */
 (function(){
   if (!/(github\.io|servevolley\.com)$/.test(location.hostname)) return;
-  var BUILT = 1796538691;
+  var BUILT = 1796539145;
   var busy = false;
   function poll(){
     if (busy || document.visibilityState !== "visible") return;
