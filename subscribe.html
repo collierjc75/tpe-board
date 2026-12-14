@@ -41,9 +41,9 @@ function emailFix(e){
                 yaho:"yahoo",yahooo:"yahoo",yhoo:"yahoo",yaoo:"yahoo",hotmial:"hotmail",hotmai:"hotmail",hotmal:"hotmail",hotnail:"hotmail",homail:"hotmail",
                 outlok:"outlook",outloo:"outlook",outllok:"outlook",outlokk:"outlook",iclod:"icloud",icoud:"icloud",icloude:"icloud"};
   let t = parts[parts.length - 1], n = parts[parts.length - 2];
-  if (TLD[t]) t = TLD[t];
+  if (Object.prototype.hasOwnProperty.call(TLD, t)) t = TLD[t];
   if (parts.length === 2){
-    if (NAME[n]) n = NAME[n];
+    if (Object.prototype.hasOwnProperty.call(NAME, n)) n = NAME[n];
     if (t === "co" && ["gmail","hotmail","outlook","icloud","aol"].includes(n)) t = "com";
   }
   const fixed = local + "@" + parts.slice(0, -2).concat([n, t]).join(".");
@@ -51,8 +51,10 @@ function emailFix(e){
 }
 let typoOk="";function useEmail(x){document.getElementById("email").value=x;typoOk=x;go();}
 async function go(){const e=(document.getElementById("email").value||"").trim().toLowerCase();const m=document.getElementById("msg");
- if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e)){m.textContent="Enter a valid email.";return;}
- const fx=emailFix(e);if(fx&&typoOk!==e){m.innerHTML="Did you mean <b>"+fx+"</b>? <button onclick=\"useEmail('"+fx.replace(/'/g,"")+"')\">Yes, use it</button> <button onclick=\"useEmail('"+e.replace(/'/g,"")+"')\">No, keep "+e+"</button>";return;}
+ if(!/^[^@\s<>"`\\]+@[^@\s<>"`\\]+\.[a-z]{2,}$/i.test(e)){m.textContent="Enter a valid email.";return;}
+ const fx=emailFix(e);if(fx&&typoOk!==e){m.textContent="Did you mean ";const b=document.createElement("b");b.textContent=fx;m.appendChild(b);m.appendChild(document.createTextNode("? "));
+  const y=document.createElement("button");y.textContent="Yes, use it";y.onclick=function(){useEmail(fx);};const n=document.createElement("button");n.textContent="No, keep "+e;n.onclick=function(){useEmail(e);};
+  m.appendChild(y);m.appendChild(document.createTextNode(" "));m.appendChild(n);return;}
  m.textContent="Opening checkout…";document.getElementById("go").disabled=true;
  try{const r=await fetch(API+"/billing/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e})});
   const j=await r.json();if(r.ok&&j.url){location.href=j.url;return;}m.innerHTML='<span class="err">'+(j.error||"Checkout unavailable right now.")+'</span>';}
