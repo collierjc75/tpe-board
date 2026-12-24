@@ -166,7 +166,7 @@ main{padding:6px 12px 20px;display:flex;flex-direction:column;gap:9px}
 .svwall{max-width:520px;margin:28px auto;padding:22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
 .svteaser{grid-column:1/-1;max-width:520px;margin:22px auto 0;color:color-mix(in srgb,var(--ink) 75%,var(--mut));font-size:13.5px;line-height:1.5;text-align:center}
 .svwall a,.svlock a,.svnote a,.svteaser a,#legal-links a,.guide a{color:var(--acc);text-decoration:none}.svwall a:hover,.svlock a:hover,.svnote a:hover,#legal-links a:hover{text-decoration:underline}
-.svwall h2{margin:0 0 8px;font-size:19px}.svwall p{color:color-mix(in srgb,var(--ink) 75%,var(--mut));font-size:14px;line-height:1.5}.svwall .pill.big{font-size:15px;padding:10px 18px;display:inline-block;text-decoration:none}
+.svwall h2{margin:0 0 8px;font-size:19px}.svwall p{color:color-mix(in srgb,var(--ink) 75%,var(--mut));font-size:14px;line-height:1.5}.svwall .pill.big{font-size:15px;padding:10px 18px;display:inline-block;text-decoration:none;margin:4px 3px}
 a.pill{text-decoration:none;display:inline-flex;align-items:center}
 /* v6.7: no automatic zoom-in when a field is tapped on iPhone (fields must be 16px or larger there) */
 @supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px !important}}
@@ -356,7 +356,7 @@ label.floor{padding-bottom:1px}
 <header>
   <h1 class="brand cond">ServeVolley<span class="vh"> tennis predictions</span></h1>
   <div class="dayline"><span class="day">Thursday, December 24, 2026</span>
-    <span class="updated">updated 6:01pm et</span></div>
+    <span class="updated">updated 6:15pm et</span></div>
   <div class="recline">
     <span class="bigrec mono" id="dayrec"></span>
     <span class="selrec mono" id="selrec"></span>
@@ -484,7 +484,7 @@ async function svRefresh(){
 /* ---- in-app subscriptions (store builds only) ----
    kind "apple": inside the iOS app (Capacitor SVStore plugin, StoreKit 2); "google": inside the Android TWA
    (Play Billing through the Digital Goods API); "": the web app (Stripe on subscribe.html). */
-const SVS = { kind: null, price: null, dgs: null, ready: false };
+const SVS = { kind: null, price: null, dgs: null, ready: false, want: false };   // want: Subscribe was tapped while signed out (v7)
 function svPid(){ return (GATE.store_products || [])[0] || "sv_premium_monthly"; }
 function svStoreKind(){
   if (SVS.kind !== null) return SVS.kind;
@@ -534,7 +534,7 @@ async function svStoreVerify(path, body){
 async function svBuy(){
   const k = svStoreKind();
   if (!k || k === "native"){ svSheet(); return; }
-  if (!SV.token || !SV.me){ svSheet(); return; }             // sign in first: the purchase is linked to the account
+  if (!SV.token || !SV.me){ svSheet("sub"); return; }        // sign in first: the purchase is linked to the account (v7: then the purchase opens)
   const pid = svPid();
   try {
     if (k === "apple"){
@@ -585,8 +585,8 @@ function svSubBtn(cls){   // the Subscribe control: store purchase inside the st
   if (svStoreNative()) return `<button class="${cls}" onclick="svBuy()">Subscribe</button>`;
   const sub = GATE.subscribe_url + (SV.me && SV.me.email ? "?email=" + encodeURIComponent(SV.me.email) : "");
   return `<a class="${cls}" href="${sub}" target="_blank" rel="noopener">Subscribe</a>`;
-}
-function svInit(){
+}   /* v7: Subscribe for the signed-out screens. Store build: svBuy() signs in first, then opens the store purchase. Web: the checkout page. A native shell with no store plugin gets nothing. */
+function svSubNow(cls, wp){ if (svStoreKind() === "native") return ""; const pt = svPriceText(), lab = "Subscribe" + (wp && pt ? " · " + pt : ""); return svStoreNative() ? `<button class="${cls}" onclick="svBuy()">${lab}</button>` : `<a class="${cls}" href="${GATE.subscribe_url}" target="_blank" rel="noopener">${lab}</a>`; } function svInit(){
   if (!GATE.enabled) return;
   SV.locked = true;
   setTimeout(svStoreInit, 0);
@@ -604,7 +604,7 @@ function svStrip(){
   const sub = GATE.subscribe_url + (SV.me && SV.me.email ? "?email=" + encodeURIComponent(SV.me.email) : "");
   const pt = svPriceText();
   if (!SV.token || !SV.me)
-    el.innerHTML = `<button class="pill" onclick="svSheet()">Start free trial</button><span class="svnote">${GATE.trial_days} days free${pt ? ", then " + pt : ""}. No card to start.</span>`;
+    el.innerHTML = `<button class="pill" onclick="svSheet()">Start free trial</button>${svSubNow("pill")}<span class="svnote">${GATE.trial_days} days free${pt ? ", then " + pt : ""}. No card to start.</span>`;
   else if (SV.me.status === "active")
     el.innerHTML = `<span class="svnote">${SV.me.email} · <b style="color:var(--acc)">Premium</b></span><button class="pill" onclick="svSheet()">Account</button>`;
   else if (SV.me.status === "trial")
@@ -623,7 +623,7 @@ function svPaywallHTML(){
   const sub = GATE.subscribe_url + (SV.me && SV.me.email ? "?email=" + encodeURIComponent(SV.me.email) : "");
   const pt = svPriceText();
   if (!SV.token || !SV.me)
-    return `<div class="svwall"><h2>Try ServeVolley free for ${GATE.trial_days} days</h2><p>Daily predictions for every tour, the evidence behind each one, live trust records and player analysis. Sign in with your email to start. No card needed.</p><button class="pill big" onclick="svSheet()">Start free trial</button>` +
+    return `<div class="svwall"><h2>Try ServeVolley free for ${GATE.trial_days} days</h2><p>Daily predictions for every tour, the evidence behind each one, live trust records and player analysis. Sign in with your email to start. No card needed.</p><button class="pill big" onclick="svSheet()">Start free trial</button>${svSubNow("pill big", true)}` +
       (pt ? `<p class="svnote">After the trial: ${pt}, cancel any time.</p>` : `<p class="svnote">After the trial: a monthly subscription, cancel any time.</p>`) + `</div>`;
   if (SV.me.status === "inactive")
     return `<div class="svwall"><h2>Your free trial has ended</h2><p>Subscribe to keep using ServeVolley${pt ? ": " + pt : ""}, cancel any time from your account.</p>${svSubBtn("pill big")}<p class="svnote">Already subscribed with ${SV.me.email}? ` +
@@ -632,7 +632,7 @@ function svPaywallHTML(){
   return `<div class="svwall"><p>Loading your board… <a href="#" onclick="svRefresh();return false">Refresh</a></p></div>`;
 }
 function svSheet(step){
-  const b = $("sheetbody"); const sh = $("sheet");
+  const b = $("sheetbody"); const sh = $("sheet"); if (step === "sub") SVS.want = true; else if (step !== "code") SVS.want = false;
   const em = (SV.me && SV.me.email) || (sessionStorage.getItem("sv_email") || "");
   let h = `<div class="sheethead"><div><b>Account</b></div></div><dl class="detail" style="margin:0">`;
   if (SV.token && SV.me){
@@ -653,7 +653,7 @@ function svSheet(step){
       `<dt>Code</dt><dd><input id="sv-code" inputmode="numeric" maxlength="6" class="svin" placeholder="123456"> <button class="pill" onclick="svVerify()">Verify</button></dd>` +
       `<dt></dt><dd id="sv-msg" class="svnote"></dd>`;
   } else {
-    h += `<dt>Start your free trial</dt><dd>${GATE.trial_days} days free, no card. Enter your email and we'll send a one-time code; no password. Returning subscribers sign in the same way.</dd>` +
+    h += (SVS.want ? `<dt>Subscribe</dt><dd>ServeVolley Premium${svPriceText() ? ", " + svPriceText() : ""}. Enter your email so the subscription is linked to your account. We'll send a one-time code; no password. The purchase screen opens after you sign in.</dd>` : `<dt>Start your free trial</dt><dd>${GATE.trial_days} days free, no card. Enter your email and we'll send a one-time code; no password. Returning subscribers sign in the same way.</dd>`) +
       `<dt>Email</dt><dd><input id="sv-email" type="email" class="svin" value="${em}" placeholder="you@example.com"> <button class="pill" onclick="svRequest()">Send code</button></dd>` +
       `<dt></dt><dd id="sv-msg" class="svnote"></dd>` +
       `<dt></dt><dd class="svnote">By continuing you agree to the ${svLegalHTML(" and ").replace(/ and <a[^>]*>Support<\/a>/, "")}.</dd>` +
@@ -704,7 +704,7 @@ async function svVerify(){
   const email = sessionStorage.getItem("sv_email") || ""; const code = ($("sv-code").value || "").replace(/\D/g, ""); const m = $("sv-msg");
   if (code.length !== 6){ m.textContent = "Enter the 6-digit code."; return; }
   m.textContent = "Checking…"; const r = await svApi("/auth/verify", { email, code });
-  if (r.status === 200 && r.j.token){ SV.token = r.j.token; try { localStorage.setItem("sv_token", SV.token); } catch(e){} $("sheet").close(); await svRefresh(); svSheet(); }
+  if (r.status === 200 && r.j.token){ SV.token = r.j.token; try { localStorage.setItem("sv_token", SV.token); } catch(e){} const w = SVS.want; $("sheet").close(); await svRefresh(); if (w && svStoreKind() === "apple" && SV.me && SV.me.status !== "active"){ SVS.want = false; svBuy(); } else svSheet(); }
   else m.textContent = r.j.error || "Wrong code.";
 }
 async function svLogout(){ await svApi("/auth/logout", {}); SV.token = null; SV.me = null; SV.locked = true; try { localStorage.removeItem("sv_token"); } catch(e){} $("sheet").close(); svStrip(); render(); }
@@ -1609,7 +1609,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT = 1798153276;
+  var BUILT = 1798154112;
   function chk(){
     var age = (Date.now()/1000 - BUILT) / 60;
     var el = document.getElementById("stalewarn");
@@ -1630,7 +1630,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
 </script>
 <script>
 (function(){
-  var BUILT=1798153276; var SELF="app.html";
+  var BUILT=1798154112; var SELF="app.html";
   function age(){ return (Date.now()/1000 - BUILT)/60; }
   function tryReload(){
     if (age() < 35 || document.visibilityState !== "visible") return;
@@ -1650,7 +1650,7 @@ setInterval(pollLive, 20000); document.addEventListener("visibilitychange", poll
    with a cache-buster. Host-gated — artifact copies keep the anchor-nav path. */
 (function(){
   if (!/(github\.io|servevolley\.com)$/.test(location.hostname)) return;
-  var BUILT = 1798153276;
+  var BUILT = 1798154112;
   var busy = false;
   function poll(){
     if (busy || document.visibilityState !== "visible") return;
